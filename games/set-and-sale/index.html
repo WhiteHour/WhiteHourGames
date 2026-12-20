@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062338">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Set &amp; Sale">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Set &amp; Sale · Gold Coast</title>
+  <link rel="icon" href="helm-192.png">
+  <link rel="apple-touch-icon" href="helm-192.png">
+  <link rel="manifest" href="game.webmanifest">
+  <link rel="stylesheet" href="launch.css">
+</head>
+<body>
+  <main id="voyage">
+    <div id="sea"><canvas id="unity-canvas" tabindex="0" aria-label="Set and Sale game"></canvas></div>
+    <section id="launch" aria-label="Launch Set and Sale">
+      <div class="logbook">
+        <header>
+          <div class="crest" aria-hidden="true"><img src="helm-192.png" alt=""></div>
+          <p class="coast">Gold Coast</p>
+          <h1>Set <i>&amp;</i> Sale</h1>
+        </header>
+        <div id="turn" hidden role="status">
+          <svg viewBox="0 0 100 84" aria-hidden="true" class="turn-icon">
+            <g class="phone"><rect x="32" y="10" width="36" height="64" rx="7"/><path d="M45 67h10"/></g>
+            <path class="arrow" d="M80 51A32 32 0 0 0 43 7m32 36 4 11 11-5M20 33a32 32 0 0 0 37 44M25 41l-4-11-11 5"/>
+          </svg>
+          <h2>Rotate your phone</h2>
+          <p>Turn sideways to play in landscape.</p>
+          <p class="fine">If the screen stays upright, turn off rotation lock.</p>
+        </div>
+        <div id="choices">
+          <p class="orientation">
+            <svg viewBox="0 0 36 23" aria-hidden="true"><rect x="2" y="2" width="32" height="19" rx="4"/><path d="M7 9v5m7-3 4 4 8-8"/></svg>
+            Landscape ready
+          </p>
+          <div class="buttons">
+            <button type="button" id="full" class="gold">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+              <span id="full-label">Play full screen</span>
+            </button>
+            <button type="button" id="play" class="plain">Play in browser</button>
+          </div>
+          <p id="tip" class="fine" role="status" hidden></p>
+        </div>
+        <div id="loading" hidden role="status">
+          <p id="activity">Loading the coast…</p>
+          <progress id="progress" max="100" value="0" aria-label="Loading game"></progress>
+          <p id="percent" class="fine">0%</p>
+        </div>
+        <div id="problem" hidden role="alert">
+          <h2 id="problem-title">Unable to start</h2>
+          <p id="reason"></p>
+          <button id="retry" class="gold" type="button">Try again</button>
+        </div>
+        <noscript>Enable JavaScript to play Set &amp; Sale.</noscript>
+      </div>
+    </section>
+  </main>
+  <script id="coast-parts" type="application/json">{"astcUrl":"","items":[{"url":"Build/2f880112dc768b3a9d6cded31f7a79a9.data.unityweb","bytes":51537685,"count":7,"size":8388608}]}</script>
+  <script data-cfasync="false">
+    window.coastBuild = {
+      loaderUrl: "Build/d57dffcede9a014ef8777e09fd0c900b.loader.js",
+      frameworkUrl: "Build/9b7c89aa24f16b0002fbcb4ea2c60c24.framework.js.unityweb",
+      dataUrl: "Build/2f880112dc768b3a9d6cded31f7a79a9.data.unityweb",
+      codeUrl: "Build/08ac2f708f4de33bef368c5b94b63f61.wasm.unityweb",
+      companyName: "White Hour Studio",
+      productName: "Set And Sale",
+      productVersion: "1.0"
+    };
+  </script>
+  <script data-cfasync="false" src="launch.js"></script>
+</body>
+</html>
