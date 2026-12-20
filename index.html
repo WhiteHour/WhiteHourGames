@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f1">
+  <meta name="description" content="Play Set And Sale and Whack A Chimp from White Hour Studio.">
+  <title>Games | White Hour Studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f6f6f1;
+      --paper: #ffffff;
+      --ink: #1b2621;
+      --muted: #49554e;
+      --line: #d9ded6;
+      --accent: #215b45;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .layout {
+      width: min(70rem, calc(100% - 2 * clamp(1.25rem, 5vw, 4rem)));
+      margin-inline: auto;
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      margin: 0;
+      padding-block: 1.6rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+    }
+
+    main {
+      padding-block: clamp(2.75rem, 7vw, 5.5rem) 4rem;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(4rem, 8vw, 7rem)/0.96 Georgia, serif;
+      letter-spacing: -0.075em;
+    }
+
+    .intro {
+      margin: 1.05rem 0 clamp(2rem, 4.5vw, 3rem);
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+    }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .card:hover {
+      border-color: #8a9e91;
+      box-shadow: 0 0.75rem 1.75rem #22382a14;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #dbe4dd;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(1.25rem, 2.8vw, 2rem);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.1vw, 2.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.048em;
+    }
+
+    .card p {
+      margin: 0.7rem 0 1.6rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .play {
+      display: inline-flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: auto;
+      color: var(--accent);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .card:hover .play { text-decoration: underline; }
+
+    @media (max-width: 42rem) {
+      .games { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <p class="layout wordmark">White Hour Studio</p>
+  </header>
+  <main class="layout">
+    <h1>Games</h1>
+    <p class="intro">Play in your browser.</p>
+    <div class="games">
+      <article>
+        <a class="card" href="games/set-and-sale/" aria-label="Play Set And Sale">
+          <img class="cover" src="games/set-and-sale/harbour.jpg" width="1672" height="941" alt="">
+          <div class="card-content">
+            <h2>Set And Sale</h2>
+            <p>Sail the Gold Coast and trade between ports.</p>
+            <span class="play" aria-hidden="true">Play game <span>→</span></span>
+          </div>
+        </a>
+      </article>
+      <article>
+        <a class="card" href="games/whack-a-chimp/" aria-label="Play Whack A Chimp">
+          <img class="cover" src="assets/whack-a-chimp.webp" width="960" height="540" alt="">
+          <div class="card-content">
+            <h2>Whack A Chimp</h2>
+            <p>A score-chasing arcade game set on a city sidewalk.</p>
+            <span class="play" aria-hidden="true">Play game <span>→</span></span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
