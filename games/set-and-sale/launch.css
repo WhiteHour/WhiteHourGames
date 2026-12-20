@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#ffcd67;--mint:#85eed9;--ink:#062338;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px)}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--ink);overscroll-behavior:none;color:#fff7e4;font:17px/1.4 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#voyage{isolation:isolate;position:fixed;inset:0;background:var(--ink);height:100%;height:100dvh}
+#sea{position:absolute;inset:var(--top) var(--right) var(--bottom) var(--left)}
+canvas{display:block;width:100%;height:100%;outline:none;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#launch{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;padding:calc(12px + var(--top)) calc(16px + var(--right)) calc(12px + var(--bottom)) calc(16px + var(--left));background:linear-gradient(180deg,#05203716 32%,#03213577 100%),url("harbour.jpg") center/cover no-repeat}
+.logbook{width:min(425px,100%);padding:32px clamp(20px,5vw,46px);background:linear-gradient(155deg,#0c4051f7,#061e32f7 67%);border-radius:24px;border:1px solid #edc886;outline:1px solid #e7ba6b52;outline-offset:-7px;box-shadow:0 14px 60px #03152fac,0 2px 0 #3d210a;margin:auto;text-align:center;flex:none}
+.crest{display:flex;align-items:center;justify-content:center;gap:12px}
+.crest:before,.crest:after{content:"";width:24%;height:1px;background:linear-gradient(90deg,transparent,#f4c979)}
+.crest:after{transform:scaleX(-1)}
+.crest img{border-radius:50%;width:68px;display:block}
+p,h1,h2{margin:0}
+.coast{text-transform:uppercase;letter-spacing:.35em;padding-left:.35em;font-weight:700;color:var(--mint);font-size:12px;margin:11px auto 4px}
+h1{font:bold clamp(32px,10vw,62px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.05em;text-shadow:0 3px #0005;white-space:nowrap}
+h1 i{color:var(--gold);font-weight:normal}
+h2{font-size:1.35em;line-height:1.2;margin:14px 0 7px;color:var(--gold)}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3;width:23px;height:23px;flex:none}
+.orientation{display:flex;gap:8px;justify-content:center;align-items:center;font-weight:600;font-size:15px;color:#c0f4ee;margin:18px auto}
+.orientation svg{width:28px}
+button{appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit;font-weight:700;width:100%;min-height:53px;letter-spacing:.005em;border:0;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation;padding:10px;transition:transform .15s ease}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+button:active{transform:translateY(2px)}
+.gold{background:linear-gradient(#ffe3a0,#ffc259);color:var(--ink);box-shadow:inset 0 1px 0 #fff7d9,0 3px 0 #ab6519}
+.plain{background:#1d5263;color:white;border:1px solid #79bdd1}
+.buttons{display:grid;gap:13px}
+.fine{font-size:14px;color:#c1dfeb;margin-top:14px}
+.turn-icon{width:85px;height:77px;margin-top:22px;color:white;stroke-width:3.5}
+.arrow{stroke:var(--gold);stroke-width:3}
+.phone{transform-origin:50px 42px;animation:rotate 3.4s cubic-bezier(.35,0,.25,1) infinite}
+@keyframes rotate{0%,12%,100%{transform:rotate(0)}40%,85%{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){.phone{animation:none;transform:rotate(-65deg)}}
+#loading,#problem{margin-top:24px}
+#retry{margin-top:16px}
+progress{appearance:none;-webkit-appearance:none;background:#001727;accent-color:var(--gold);width:100%;height:10px;border-radius:10px;border:0;overflow:hidden;margin-top:18px}
+progress::-webkit-progress-bar{background:#001727}
+progress::-webkit-progress-value{background:var(--gold)}
+progress::-moz-progress-bar{background:var(--gold)}
+@media(orientation:portrait){#launch{background-position:20% center}.logbook{width:min(380px,100%)}}
+@media(max-height:540px) and (orientation:landscape){
+ .logbook{width:min(385px,100%);padding:16px 24px;border-radius:18px}
+ h1{font-size:clamp(35px,11vh,50px)}
+ .coast{margin-top:0;font-size:10px}
+ .crest{display:none}
+ .orientation{margin:7px 0 10px;font-size:14px}
+ button{min-height:44px;padding:8px;font-size:16px}
+ .buttons{gap:10px}
+ .fine{font-size:13px;margin-top:10px}
+ #loading,#problem{margin-top:10px}
+}
+@media(max-height:305px) and (orientation:landscape){
+ .logbook{width:min(600px,100%);padding:12px 20px}
+ .buttons{grid-template-columns:1fr 1fr}
+ .coast{display:none}
+ button{font-size:14px}
+}
