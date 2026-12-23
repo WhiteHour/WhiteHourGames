@@ -11,10 +11,29 @@ main{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) en
 canvas{display:block;width:100%;height:100%;position:absolute;inset:0;outline:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #loading{z-index:1;text-align:center;font:700 1.5rem Georgia,serif;pointer-events:none}
 progress{display:block;margin:1em auto;accent-color:#ffcf70;width:16rem;height:8px}
+#fullscreen{position:absolute;right:2%;top:15%;z-index:3;width:clamp(42px,8.8vh,68px);aspect-ratio:1;border:2px solid #ffe59c;border-radius:50%;color:#ffdf8f;background:#19364c;box-shadow:0 0 0 2px #431f26,inset 0 0 0 2px #a95926;cursor:pointer;touch-action:manipulation}
+#fullscreen svg{display:block;width:68%;margin:auto}
+#fullscreen:focus-visible{outline:3px solid white}
+#rotate{display:none;position:absolute;inset:0;z-index:2;text-align:center;background:radial-gradient(circle,#18435a,#101b30);font:700 clamp(20px,5vw,32px) Georgia,serif}
+#rotate svg{width:110px;margin:0 auto 24px;display:block}
+#hint{position:absolute;z-index:4;top:24%;max-width:80%;text-align:center;font:600 16px system-ui;background:#132135;border-radius:8px;padding:12px;pointer-events:none}
+@media(orientation:portrait){#rotate{display:grid;place-items:center}#fullscreen{top:4%;right:5%}}
 </style>
 <main>
   <canvas id="game" width="1280" height="720" tabindex="0"></canvas>
   <div id="loading">Sail2Sale<progress max="1" value="0"></progress></div>
+  <div id="rotate"><div>
+    <svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
+      <rect x="10" y="38" width="80" height="42" rx="7"/><path d="M79 51v16M19 28Q42 -8 74 20M57 22L76 23L76 4"/>
+    </svg>
+    Rotate your phone to landscape
+  </div></div>
+  <button id="fullscreen" type="button" title="Full screen" aria-label="Enter full screen">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <path d="M3 12V3H12M20 3H29V12M29 20V29H20M12 29H3V20"/>
+    </svg>
+  </button>
+  <div id="hint" role="status" hidden></div>
 </main>
 <script src="Build/s2s.loader.js"></script>
 <script>
@@ -22,6 +41,42 @@ const canvas=document.getElementById("game");
 const load=document.getElementById("loading");
 canvas.addEventListener("contextmenu", e=>e.preventDefault());
 canvas.addEventListener("pointerdown", ()=>canvas.focus());
+const expand=document.getElementById("fullscreen");
+const hint=document.getElementById("hint");
+const root=document.documentElement;
+const active=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function updateIcon(){
+  const label=active()?"Exit full screen":"Enter full screen";
+  expand.title=label;
+  expand.setAttribute("aria-label",label);
+  expand.querySelector("path").setAttribute("d",active()?
+    "M3 12H12V3M20 3V12H29M29 20H20V29M12 29V20H3":
+    "M3 12V3H12M20 3H29V12M29 20V29H20M12 29H3V20");
+}
+document.addEventListener("fullscreenchange",updateIcon);
+document.addEventListener("webkitfullscreenchange",updateIcon);
+expand.addEventListener("click",async()=>{
+  try{
+    if(active()){
+      await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    }else{
+      await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+      if(screen.orientation && screen.orientation.lock){
+        try{await screen.orientation.lock("landscape")}catch{}
+      }
+    }
+  }catch{
+    hint.textContent="Full screen is unavailable here. Turn your device sideways to play.";
+    hint.hidden=false;
+    setTimeout(()=>hint.hidden=true,3500);
+  }
+  updateIcon();
+  canvas.focus();
+});
+let started=false;
+function launch(){
+if(started||window.innerHeight>=window.innerWidth)return;
+started=true;
 createUnityInstance(canvas,{
   dataUrl:"Build/s2s.data.unityweb",
   frameworkUrl:"Build/s2s.framework.js.unityweb",
@@ -34,5 +89,8 @@ createUnityInstance(canvas,{
 }, fraction=>load.querySelector("progress").value=fraction)
 .then(()=>{load.remove();canvas.focus()})
 .catch(error=>{load.textContent=String(error)});
+}
+window.addEventListener("resize",launch);
+launch();
 </script>
 </html>
