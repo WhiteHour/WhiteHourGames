@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { publish } from "./scripts/publish.mjs";
 
 const exists = path =>
   fs.statSync(path, { throwIfNoEntry: false })?.isFile();
@@ -79,8 +80,7 @@ if (!grid.test(html)) {
 const listing = cards.join("\n")
   || "<p>No games available yet.</p>";
 
-fs.writeFileSync(
-  "index.html",
+publish(
   html
     .replace(grid, () => `<div class="games">${listing}</div></main>`)
     .replace(
